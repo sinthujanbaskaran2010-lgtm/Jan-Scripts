@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jan Scripts | Premium Digital Bookstore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-black: #1a1a1a;
+            --accent-beige: #e3d5ca;
+            --soft-white: #ffffff;
+            --ash-grey: #f4f4f4;
+            --muted-text: #666666;
+            --brown-deep: #432818;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--soft-white); color: var(--primary-black); overflow-x: hidden; }
+
+        h1, h2, .elegant-font { font-family: 'Playfair Display', serif; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; background: white; border-bottom: 1px solid #eee;
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 1.2rem; font-weight: 700; letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links button { 
+            background: none; border: none; cursor: pointer; font-size: 0.8rem; 
+            font-weight: 600; text-transform: uppercase; color: var(--primary-black); 
+        }
+        .nav-links button:hover { color: var(--muted-text); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex; min-height: 80vh; align-items: center;
+            padding: 40px 8%; gap: 40px; background: linear-gradient(to right, #fff 60%, var(--accent-beige) 40%);
+        }
+
+        .hero-left { flex: 1; }
+        .hero-left h1 { font-size: clamp(3rem, 6vw, 4.5rem); line-height: 1.1; margin-bottom: 20px; }
+        .hero-left p { font-size: 1.1rem; color: var(--muted-text); margin-bottom: 35px; max-width: 450px; line-height: 1.6; }
+        .btn-explore { 
+            padding: 15px 40px; background: var(--primary-black); color: white; 
+            border: none; border-radius: 4px; font-weight: 600; cursor: pointer; 
+            transition: var(--transition); text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-explore:hover { opacity: 0.8; transform: translateY(-2px); }
+
+        .hero-right { 
+            flex: 1; display: flex; justify-content: center; position: relative; 
+        }
+        .featured-card {
+            background: white; padding: 30px; border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); width: 100%; max-width: 400px;
+            text-align: center; transform: rotate(2deg);
+        }
+        .featured-card img { width: 100%; border-radius: 4px; margin-bottom: 20px; transition: var(--transition); }
+
+        /* --- CATEGORIES SLIDER --- */
+        .category-container {
+            width: 100%;
+            overflow: hidden;
+            padding: 20px 0;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .category-slider { 
+            display: flex; 
+            gap: 20px; 
+            width: max-content;
+            animation: slideHorizontal 12s linear infinite;
+        }
+        @keyframes slideHorizontal {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .cat-btn { 
+            padding: 12px 30px; border: 1px solid #ddd; background: white; 
+            border-radius: 50px; cursor: pointer; white-space: nowrap; font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .cat-btn.active { background: var(--primary-black); color: white; border-color: var(--primary-black); }
+
+        /* --- SECTIONS --- */
+        .section-title { text-align: center; margin: 80px 0 40px; font-size: 2.5rem; }
+        .container { padding: 0 8% 80px; }
+
+        /* --- BOOK GRID --- */
+        .book-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 30px;
+        }
+        .book-card { 
+            background: var(--soft-white); border-radius: 8px; overflow: hidden;
+            transition: var(--transition); border: 1px solid #f0f0f0;
+        }
+        .book-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+        .card-img-wrap { width: 100%; aspect-ratio: 3/4; overflow: hidden; background: var(--ash-grey); }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .card-content { padding: 20px; }
+        .card-cat { font-size: 0.7rem; text-transform: uppercase; color: var(--muted-text); font-weight: 700; margin-bottom: 5px; display: block; }
+        .card-title { font-size: 1.2rem; margin-bottom: 10px; height: 1.4em; overflow: hidden; }
+        .card-price { font-weight: 700; font-size: 1.1rem; margin-bottom: 15px; display: block; }
+        .buy-now-btn { 
+            width: 100%; padding: 12px; background: transparent; border: 1px solid var(--primary-black);
+            font-weight: 600; cursor: pointer; transition: var(--transition);
+        }
+        .buy-now-btn:hover { background: var(--primary-black); color: white; }
+
+        /* --- SELL WITH US SECTION --- */
+        .sell-section {
+            background: var(--ash-grey);
+            padding: 80px 8%;
+            text-align: center;
+            border-radius: 12px;
+            margin: 0 8% 80px;
+        }
+        .sell-section h2 { margin-bottom: 15px; }
+        .sell-section p { color: var(--muted-text); margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+
+        /* --- PAGES --- */
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+
+        /* --- ADMIN & LOGIN --- */
+        .admin-container { 
+            max-width: 500px;
+            margin: 40px auto; 
+            padding: 30px; 
+            background: var(--ash-grey); 
+            border-radius: 12px; 
+        }
+        .form-field-group {
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .form-field-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--primary-black);
+            text-transform: uppercase;
+        }
+        input, select, textarea { 
+            width: 100%; 
+            padding: 14px; 
+            border: 1px solid #ddd; 
+            border-radius: 4px; 
+            font-family: inherit; 
+            font-size: 0.9rem;
+            background: white;
+        }
+        .admin-btn-full {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary-black);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+        .status-msg { font-size: 0.75rem; color: #2e7d32; font-weight: 600; margin-top: 5px; display: none; }
+
+        /* --- FOOTER --- */
+        footer { 
+            background: var(--primary-black); color: white; 
+            padding: 60px 8% 30px; text-align: center;
+        }
+        .footer-logo { font-size: 2rem; margin-bottom: 20px; display: block; }
+        .wa-btn { 
+            display: inline-flex; align-items: center; gap: 10px; background: #25D366; 
+            color: white; padding: 12px 30px; border-radius: 50px; text-decoration: none;
+            margin: 10px 0; font-weight: 600; transition: var(--transition);
+        }
+        .wa-btn:hover { opacity: 0.9; transform: scale(1.02); }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .hero { flex-direction: column; background: white; text-align: center; padding-top: 60px; }
+            .hero-right { background: var(--accent-beige); width: 100vw; margin-left: -8%; padding: 60px 0; }
+            .nav-links { display: none; }
+            .sell-section { margin: 0 4% 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo elegant-font" onclick="showPage('home-page')" style="cursor: pointer;">JAN SCRIPTS</div>
+        <div class="nav-links">
+            <button onclick="showPage('home-page')">Home</button>
+            <button onclick="showPage('about-page')">About</button>
+            <button onclick="showPage('admin-login-page')">Admin</button>
+        </div>
+        <button class="btn-explore" style="padding: 8px 20px; font-size: 0.7rem;" onclick="showPage('admin-login-page')">Sign In</button>
+    </nav>
+
+    <div id="home-page" class="page-section active">
+        <section class="hero">
+            <div class="hero-left">
+                <h1>Jan Scripts <br>Book Store</h1>
+                <p>Discover unique digital books and stories. Buy and read instantly from our curated premium collection.</p>
+                <button class="btn-explore" onclick="document.getElementById('latest-section').scrollIntoView({behavior:'smooth'})">Explore Books</button>
+            </div>
+            <div class="hero-right">
+                <div id="featured-hero-card" class="featured-card">
+                    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=800" alt="Featured">
+                    <h3 class="elegant-font">The Modern Archive</h3>
+                    <p style="margin: 10px 0; color: #666;">LKR 1,250.00</p>
+                    <button class="buy-now-btn">Acquire Now</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" id="latest-section">
+            <h2 class="section-title">Latest Releases</h2>
+            <div class="category-container">
+                <div class="category-slider">
+                    <button class="cat-btn active" onclick="filterCat('All', this)">All Categories</button>
+                    <button class="cat-btn" onclick="filterCat('Story', this)">Story</button>
+                    <button class="cat-btn" onclick="filterCat('Horror', this)">Horror</button>
+                    <button class="cat-btn" onclick="filterCat('Education', this)">Education</button>
+                    <button class="cat-btn" onclick="filterCat('Mystery', this)">Mystery</button>
+                    <button class="cat-btn" onclick="filterCat('All', this)">All Categories</button>
+                    <button class="cat-btn" onclick="filterCat('Story', this)">Story</button>
+                    <button class="cat-btn" onclick="filterCat('Horror', this)">Horror</button>
+                    <button class="cat-btn" onclick="filterCat('Education', this)">Education</button>
+                    <button class="cat-btn" onclick="filterCat('Mystery', this)">Mystery</button>
+                </div>
+            </div>
+            <div id="bookGrid" class="book-grid"></div>
+        </section>
+
+        <section class="sell-section">
+            <h2 class="elegant-font">Sell Your Books on Jan Scripts</h2>
+            <p>If you want to sell your own digital books through Jan Scripts, contact us on WhatsApp.</p>
+            <a href="https://wa.me/94754938771" class="wa-btn" target="_blank">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.539 2.016 2.049-.526c.947.527 1.997.866 3.239.867l.001.002c3.181 0 5.767-2.586 5.768-5.766-.001-3.18-2.587-5.766-5.768-5.766-.002 0-.001 0-.002 0zm3.835 8.163c-.165.466-.826.852-1.143.905-.317.052-.736.082-1.189-.101-.241-.097-1.045-.405-1.956-1.218-.711-.634-1.192-1.417-1.332-1.657-.14-.24-.015-.369.106-.489.11-.108.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.534-1.289-.733-1.769-.193-.468-.389-.404-.534-.412l-.454-.008c-.16 0-.419.06-.639.3-.22.24-.839.82-.839 2s.859 2.32 1.019 2.54c.16.22 1.691 2.581 4.095 3.62.571.247 1.017.394 1.365.505.574.182 1.097.156 1.51.094.46-.069 1.417-.579 1.616-1.139.2-.56.2-1.04.14-1.139-.06-.1-.22-.16-.46-.28zM12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.017 21.021c-1.652 0-3.268-.433-4.685-1.253l-3.332.874.89-3.253a9.006 9.006 0 01-1.258-4.529c0-4.963 4.04-9.002 9.003-9.002 2.404 0 4.664.937 6.363 2.637a8.943 8.943 0 012.639 6.365c0 4.963-4.04 9.002-9.003 9.002l-.017-.002z"/></svg>
+                Sell With Us
+            </a>
+        </section>
+    </div>
+
+    <div id="about-page" class="page-section">
+        <div class="container" style="max-width: 800px; padding-top: 100px; text-align: center;">
+            <h1 class="section-title">About Jan Scripts</h1>
+            <p>Digital bookstore archive created and developed by Sinthujan.</p>
+            <a href="https://wa.me/94754938771" class="wa-btn">Contact on WhatsApp</a>
+        </div>
+    </div>
+
+    <div id="admin-login-page" class="page-section">
+        <div class="admin-container">
+            <h2 class="elegant-font" style="text-align: center; margin-bottom: 30px;">Librarian Access</h2>
+            <div class="form-field-group"><label>Email</label><input type="email" id="adminEmail" placeholder="admin@janscripts.com"></div>
+            <div class="form-field-group"><label>Password</label><input type="password" id="adminPass" placeholder="••••••••"></div>
+            <button class="admin-btn-full" onclick="handleLogin()">Login to Archive</button>
+        </div>
+    </div>
+
+    <div id="admin-panel" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Archive Management</h2>
+            <div class="admin-container">
+                <h3 class="elegant-font" style="margin-bottom: 20px; text-align: center;">Add New Manuscript</h3>
+                <div class="form-field-group"><label>Book Title</label><input type="text" id="fTitle"></div>
+                <div class="form-field-group"><label>Description</label><textarea id="fDesc"></textarea></div>
+                <div class="form-field-group">
+                    <label>Category</label>
+                    <select id="fCat">
+                        <option>Story</option><option>Horror</option><option>Education</option><option>Mystery</option>
+                    </select>
+                </div>
+                <div class="form-field-group"><label>Price (LKR)</label><input type="number" id="fPrice"></div>
+                <div class="form-field-group"><label>WhatsApp Number</label><input type="text" id="fWa" placeholder="Enter WhatsApp Number"></div>
+                <div class="form-field-group"><label>Upload Cover Image</label><input type="file" id="fCover" accept="image/*"></div>
+                
+                <div class="form-field-group">
+                    <label>Upload PDF Manuscript</label>
+                    <input type="file" id="pdfUpload" accept="application/pdf,.pdf" onchange="confirmPDFSelection()">
+                    <span id="pdfStatus" class="status-msg">PDF manuscript selected successfully.</span>
+                </div>
+                <button class="admin-btn-full" onclick="publishBook()">Publish to Store</button>
+            </div>
+            <div class="admin-container" id="adminInventory"></div>
+        </div>
+    </div>
+
+    <footer>
+        <span class="footer-logo elegant-font">JAN SCRIPTS</span>
+        <p>&copy; 2026 Jan Scripts. Developed by Sinthujan.</p>
+    </footer>
+
+    <script>
+        let books = JSON.parse(localStorage.getItem('janScripts_premium_db')) || [];
+        let activeCat = 'All';
+
+        function showPage(id) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(id);
+            if (target) {
+                target.classList.add('active');
+                if(id === 'admin-panel') renderAdminInventory();
+                window.scrollTo(0,0);
+            }
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('adminEmail').value;
+            const pass = document.getElementById('adminPass').value;
+            if(email === 'janscripts24@gmail.com' && pass === 'Jan2409') {
+                showPage('admin-panel');
+            } else { alert("Invalid email or password"); }
+        }
+
+        function confirmPDFSelection() {
+            const pdfInput = document.getElementById('pdfUpload');
+            if (pdfInput.files.length > 0) {
+                document.getElementById('pdfStatus').style.display = 'block';
+            }
+        }
+
+        const toBase64 = (file) => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = e => reject(e);
+        });
+
+        async function publishBook() {
+            const title = document.getElementById('fTitle').value;
+            const price = document.getElementById('fPrice').value;
+            const covFile = document.getElementById('fCover').files[0];
+            const pdfFile = document.getElementById('pdfUpload').files[0];
+
+            if(!title || !price || !covFile || !pdfFile) {
+                return alert("Please fill all fields and upload both Cover and PDF.");
+            }
+
+            const newBook = {
+                id: Date.now(),
+                title,
+                price: parseFloat(price).toLocaleString('en-LK', {minimumFractionDigits: 2}),
+                wa: document.getElementById('fWa').value,
+                category: document.getElementById('fCat').value,
+                desc: document.getElementById('fDesc').value,
+                coverImage: await toBase64(covFile),
+                pdfFile: await toBase64(pdfFile)
+            };
+
+            books.push(newBook);
+            localStorage.setItem('janScripts_premium_db', JSON.stringify(books));
+            alert("Manuscript Published Successfully.");
+            location.reload();
+        }
+
+        function filterCat(cat, btn) {
+            activeCat = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderBooks();
+        }
+
+        function renderBooks() {
+            const grid = document.getElementById('bookGrid');
+            if(!grid) return;
+            grid.innerHTML = '';
+            const filtered = books.filter(b => activeCat === 'All' || b.category === activeCat);
+            filtered.forEach(b => {
+                grid.innerHTML += `
+                    <div class="book-card">
+                        <div class="card-img-wrap"><img src="${b.coverImage}"></div>
+                        <div class="card-content">
+                            <span class="card-cat">${b.category}</span>
+                            <h3 class="card-title elegant-font">${b.title}</h3>
+                            <span class="card-price">LKR ${b.price}</span>
+                            <button class="buy-now-btn" onclick="buyBook('${b.wa}', '${b.title}')">Buy PDF</button>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function renderAdminInventory() {
+            const container = document.getElementById('adminInventory');
+            container.innerHTML = '<h3 class="elegant-font" style="margin-bottom:20px;">Current Inventory</h3>';
+            books.forEach(b => {
+                container.innerHTML += `<div style="display:flex; justify-content:space-between; padding:10px; border-bottom:1px solid #ddd;">
+                    <span>${b.title}</span>
+                    <button onclick="deleteBook(${b.id})" style="color:red; background:none; border:none; cursor:pointer;">Delete</button>
+                </div>`;
+            });
+        }
+
+        function deleteBook(id) {
+            if(confirm("Remove this manuscript?")) {
+                books = books.filter(b => b.id !== id);
+                localStorage.setItem('janScripts_premium_db', JSON.stringify(books));
+                renderAdminInventory();
+                renderBooks();
+            }
+        }
+
+        function buyBook(num, title) {
+            const msg = encodeURIComponent(`Hello, I want to purchase the digital book: ${title}`);
+            window.open(`https://wa.me/${num}?text=${msg}`, '_blank');
+        }
+
+        window.onload = renderBooks;
+    </script>
+</body>
+</html>
